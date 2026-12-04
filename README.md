@@ -9,7 +9,7 @@
 [![Tests](https://img.shields.io/badge/Tests-3,122%20lines-8A2BE2)](test/)
 [![License](https://img.shields.io/badge/License-MIT-063A34)](LICENSE)
 
-<a href="https://github.com/Johnmarkcamota07/TindaTrack-public/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD_APK-⬇️_11C9A0?style=for-the-badge&labelColor=11C9A0&color=063A34" alt="Download APK"></a>
+<a href="https://github.com/Johnmarkcamota07/TindaTrack/releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD_APK-⬇️_11C9A0?style=for-the-badge&labelColor=11C9A0&color=063A34" alt="Download APK"></a>
 
 ---
 
@@ -145,12 +145,12 @@ lib/
 - SQLite library on dev machine (`sqlite3.dll` on Windows, `libsqlite3` on Linux)
 
 ### Install & Run
-**Source code is private.** Download the latest APK from the [releases page](https://github.com/Johnmarkcamota07/TindaTrack-public/releases/latest).
+**Source code is private (TindaTrack-Private).** Download the latest APK from the [public releases](https://github.com/Johnmarkcamota07/TindaTrack/releases/latest).
 
 For contributors with access to the private repository:
 ```bash
-git clone https://github.com/Johnmarkcamota07/TindaTrack.git
-cd TindaTrack
+git clone https://github.com/Johnmarkcamota07/TindaTrack-Private.git
+cd TindaTrack-Private
 flutter pub get
 flutter run
 ```
