@@ -145,22 +145,7 @@ lib/
 - SQLite library on dev machine (`sqlite3.dll` on Windows, `libsqlite3` on Linux)
 
 ### Install & Run
-**Source code is private (TindaTrack-Private).** Download the latest APK from the [public releases](https://github.com/Johnmarkcamota07/TindaTrack/releases/latest).
-
-For contributors with access to the private repository:
-```bash
-git clone https://github.com/Johnmarkcamota07/TindaTrack-Private.git
-cd TindaTrack-Private
-flutter pub get
-flutter run
-```
-
-### Run Tests
-```bash
-flutter test
-```
-> **Note**: Database tests use `sqflite_common_ffi` which needs the SQLite native library. If tests fail with `sqlite3.dll` / `libsqlite3` missing, install SQLite or copy `sqlite3.dll` next to the project.
-
+Download the latest APK from the [public releases](https://github.com/Johnmarkcamota07/TindaTrack/releases/latest).
 ---
 
 ### Offline (On-Device)
