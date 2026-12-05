@@ -1,0 +1,518 @@
+=== page 1 ===
+TindaTrack | Software Development Project Plan v2.0 
+PROJECT PLAN 
+TindaTrack 
+An AI-Assisted, Offline-First Point-of-Sale and Inventory Management System for Sari-Sari 
+Stores 
+Prepared by 
+John Mark M. Camota 
+Cydrex Niño M. Siton 
+ 
+One-week sprint (five working days) • Two full-stack developers 
+PHP 0.00 cash budget • Version 2.0 – Revised and consolidated 
+24 November 2026 
+ 
+Submitted for academic adviser/instructor review 
+ 
+Revised project plan • 24 November 2026 
+=== page 2 ===
+TindaTrack | Software Development Project Plan v2.0 
+Document Control 
+Item Details 
+Project TindaTrack 
+Document Software Development Project Plan 
+Version 2.0 – Revised and consolidated 
+Prepared by John Mark M. Camota; Cydrex Niño M. Siton 
+Project type AI-assisted academic software development project 
+Sprint duration One week (five working days) 
+Team Two full-stack developers; one academic adviser 
+Cash budget PHP 0.00, using existing equipment and free tools 
+Status Proposed plan for adviser/instructor review 
+ 
+This document defines the proposed scope, implementation approach, responsibilities, schedule, and acceptance conditions 
+for the one-week TindaTrack development sprint. Planned features are not considered completed until implemented and 
+tested. 
+1. Project Overview 
+TindaTrack is an offline-first point-of-sale (POS) and inventory management application intended for sari-sari stores. It is 
+designed to help a store owner record sales, maintain product and stock records, identify low-stock items, and review basic 
+sales information. 
+The project will use AI-assisted development tools to support selected activities such as research, code drafting, debugging, 
+test-case preparation, and documentation. The developers remain responsible for reviewing, understanding, testing, and 
+approving all generated work. 
+AI functionality embedded in the application is a separate and optional technical experiment. Core POS and inventory 
+operations must rely on deterministic application logic and must not depend on a generative AI model or an internet 
+connection. 
+2. Problem Statement and Justification 
+Sari-sari store owners may rely on handwritten notes, memory, or visual shelf checks to track sales and inventory. These 
+practices can make it difficult to maintain accurate stock counts, spot low-stock items early, and understand which products 
+sell most often. 
+TindaTrack addresses this problem by bringing basic sales and inventory records into one local application. The initial version 
+focuses on reliable record keeping and clear stock information. More advanced analysis and AI-generated purchasing advice 
+will only be included if time and technical feasibility permit. 
+3. Project Objectives 
+General objective: To develop a working, demonstrable, offline-first POS and inventory application for a sari-sari store within a 
+one-week development sprint, using AI-assisted development practices while maintaining developer review and control. 
+● Create and maintain product records, prices, units, and stock quantities. 
+● Record supported sales and deduct sold quantities from inventory accurately. 
+● Display configurable low-stock warnings. 
+● Provide a simple dashboard with basic sales and inventory information. 
+● Store core records locally and keep essential workflows available offline. 
+● Test critical workflows and demonstrate the working application. 
+● Evaluate optional on-device AI separately without making unverified compatibility claims. 
+ 
+ 
+Revised project plan • 24 November 2026 
+=== page 3 ===
+TindaTrack | Software Development Project Plan v2.0 
+4. Assumptions, Constraints, and Provisional Targets 
+Category Current assumption or constraint Status 
+Schedule One-week sprint consisting of five working days. Planning baseline 
+Team Two full-stack developers share implementation, integration, testing, and 
+documentation. 
+Confirmed 
+Adviser One academic adviser provides guidance and reviews/approves academic 
+scope where required; the adviser is not a project manager. 
+Confirmed 
+Budget PHP 0.00 cash expenditure. Existing computers/devices and free or open-
+source tools are assumed. 
+Target 
+Submission Project documents and deliverables are submitted digitally; no printing cost 
+is planned. 
+Assumed 
+Platform Android is the initial target; exact minimum Android version depends on 
+build and device tests. 
+Provisional 
+Hardware A device with 4 GB RAM is an initial test target, not a guaranteed minimum 
+requirement. 
+Provisional 
+AI model Qwen 2.5 0.5B is only a candidate for local inference; Android runtime, 
+memory, speed, and output quality remain unverified. 
+Experimental 
+AI in product Application-level generative AI is optional and may be deferred without 
+blocking the core product. 
+Provisional 
+Connectivity Core POS and inventory functions are intended to work offline. Internet 
+may be needed to obtain development dependencies. 
+Design constraint 
+ 
+These assumptions are planning boundaries, not evidence that the related technical targets have already been validated. Any 
+change that affects the one-week scope, platform, data model, or delivery target must be agreed by both developers and 
+raised with the adviser when academic approval is needed. 
+5. Project Scope and Limitations 
+5.1 Initial working-product scope 
+● Single-store, single-owner use. 
+● Product catalog with create, view, edit, and deactivate operations. 
+● Local inventory records and stock adjustments. 
+● Basic POS workflow and stock deduction for supported sales. 
+● Low-stock warning based on a defined threshold. 
+● Basic dashboard or summary of recorded sales and stock. 
+● Local SQLite persistence and essential offline operation. 
+5.2 Secondary features, subject to sprint capacity 
+● Customer credit records and payment tracking. 
+● Unit conversion, such as box-to-piece conversion. 
+● Sales history filters and best-/slow-selling product views. 
+● Local backup and restore. 
+● Daily reminder notifications and advisory purchase suggestions. 
+5.3 Deferred or excluded from the one-week commitment 
+● Multi-branch, multi-device, or cloud synchronization. 
+● Employee accounts, staff roles, and permissions. 
+● Supplier integrations, automated purchase orders, and online payment gateways. 
+● Full accounting, payroll, tax filing, or formal financial statements. 
+● Receipt scanning/OCR, voice input, and physical receipt-printer integration. 
+● Paid AI APIs or any feature requiring a paid subscription. 
+● Generative AI features that cannot be validated on the available test device. 
+The one-week sprint is a constrained academic build, not a commitment to deliver every feature listed in the broader product 
+concept. If time becomes limited, the team will protect transaction correctness, stock integrity, local persistence, and a 
+demonstrable core workflow before adding secondary features. 
+Revised project plan • 24 November 2026 
+=== page 4 ===
+TindaTrack | Software Development Project Plan v2.0 
+6. Target User and User Needs 
+The primary user is a sari-sari store owner operating one store on an Android device. The initial access model is one owner 
+account or local PIN; multi-user access is outside the initial scope. 
+ID User need Expected response 
+UR-01 Record sales. Provide a straightforward POS workflow and 
+save completed sales. 
+UR-02 Know current stock. Show product quantities and record stock 
+changes. 
+UR-03 Notice low stock. Display a warning when stock reaches the 
+configured threshold. 
+UR-04 Review store activity. Show basic sales and inventory summaries. 
+UR-05 Use the app without internet. Keep core records and workflows available 
+locally. 
+UR-06 Protect store records. Provide owner-only local access and avoid 
+unnecessary external data transfer. 
+ 
+7. Functional Requirements 
+Priority definitions: Must = required for the one-week demonstrable core; Should = implement only if core requirements are 
+stable; Deferred = excluded from the sprint commitment. These IDs are the authoritative functional requirement list. 
+ID Requirement Priority 
+FR-01 The owner can create, view, edit, and 
+deactivate product records. 
+Must 
+FR-02 Each product stores its name, stock quantity, 
+unit, and relevant selling price. 
+Must 
+FR-03 The system records a supported sale and 
+deducts its stock consistently. 
+Must 
+FR-04 The system prevents a sale from reducing 
+available stock below zero. 
+Must 
+FR-05 The system records inventory additions and 
+adjustments with a reason or movement type. 
+Must 
+FR-06 The system calculates and displays a low-
+stock warning using a defined threshold. 
+Must 
+FR-07 The system displays basic sales and inventory 
+summaries from saved records. 
+Must 
+FR-08 Core POS and inventory records remain 
+available without an internet connection. 
+Must 
+FR-09 The owner can record credit sales and 
+customer balances. 
+Should 
+FR-10 The owner can record partial or full payments 
+against a credit balance. 
+Should 
+FR-11 The system supports owner-defined unit 
+conversion ratios. 
+Should 
+FR-12 The system provides local backup and restore 
+with a tested recovery procedure. 
+Should 
+FR-13 The system can show best-selling and slow-
+moving products based on recorded 
+transactions. 
+Should 
+FR-14 The system can provide advisory purchase 
+suggestions using available stock and sales 
+history. 
+Deferred/Experimental 
+FR-15 Any AI-generated suggestion is validated and 
+reviewed by the owner before use. 
+Required if AI feature is enabled 
+FR-16 The application continues core operation if an 
+optional AI component is unavailable. 
+Must if AI feature is enabled 
+ 
+7.1 Business rules 
+● Stock quantities must not become negative through a completed sale. 
+● A stock adjustment must be distinguishable from a restock if the application uses restock quantities to calculate warning 
+thresholds. 
+● A low-stock warning must use one documented threshold rule consistently. The initial proposed default is 10% of the 
+latest qualifying restock quantity; this rule must be finalized and tested before implementation. 
+Revised project plan • 24 November 2026 
+=== page 5 ===
+TindaTrack | Software Development Project Plan v2.0 
+● Sales totals and balances must use exact decimal or integer-minor-unit arithmetic, not imprecise binary floating-point 
+calculations. 
+● AI output, if present, is advisory and must never directly write to the database or automatically purchase goods. 
+8. Non-Functional Requirements 
+ID Attribute Requirement 
+NFR-01 Offline operation Core POS, product, and inventory workflows 
+operate without internet access. 
+NFR-02 Platform Android is the initial deployment target; the 
+minimum version is confirmed through build/
+device testing. 
+NFR-03 Reliability A completed sale either saves its required 
+records and stock changes together or leaves 
+no partial transaction. 
+NFR-04 Data integrity Use database constraints, validation, and 
+transactions for critical records. 
+NFR-05 Usability Common sales and stock information is 
+presented with clear labels and minimal 
+navigation. 
+NFR-06 Performance Routine actions respond acceptably on the 
+available test device; measured issues are 
+documented. 
+NFR-07 Privacy Business records remain local in the initial 
+version; no data is sent to an external AI API. 
+NFR-08 AI safety If application-level AI is enabled, its output is 
+treated as untrusted, validated, and owner-
+reviewed. 
+NFR-09 Maintainability Keep UI, business rules, persistence, and 
+optional AI integration logically separated. 
+ 
+9. System Architecture and Design 
+The application will use a practical layered structure appropriate to the one-week scope. The UI calls application logic; 
+business rules validate sales and stock changes; a local data layer persists records in SQLite. Optional device services may 
+provide local notifications. An optional AI adapter, if validated, receives selected read-only context and returns advisory output. 
+Component Responsibility 
+Presentation Screens for POS, products, inventory, dashboard, and settings. 
+Application logic Coordinates sales, product updates, stock changes, and reports. 
+Business rules Validates quantities, prices, totals, stock thresholds, and transaction 
+rules. 
+Persistence Stores products, sales, stock movements, settings, and other approved 
+records in SQLite. 
+Optional AI adapter Prepares limited context, parses and validates structured output, and 
+returns suggestions without direct database access. 
+ 
+9.1 Core data flow 
+● The relevant screen receives a user action. 
+● Application logic validates the requested operation. 
+● Business rules check quantities, prices, and stock constraints. 
+● The data layer saves related records in a database transaction. 
+● The UI refreshes from saved data and displays the result. 
+9.2 Optional AI boundary 
+AI is not required for calculating stock, transaction totals, or basic sales summaries. If a local model is tested, deterministic 
+code supplies factual metrics and validates the response. The model cannot mutate SQLite. If it fails, the application falls back 
+to ordinary non-AI behavior. 
+Revised project plan • 24 November 2026 
+=== page 6 ===
+TindaTrack | Software Development Project Plan v2.0 
+ 
+Revised project plan • 24 November 2026 
+=== page 7 ===
+TindaTrack | Software Development Project Plan v2.0 
+10. Technology Stack and Data Management 
+Technology Planned use Status 
+Flutter / Dart Android application and UI. Intended 
+SQLite Local relational data storage. Intended 
+VS Code / Android Studio Development, debugging, and Android builds. Existing/free tools 
+Git Source control and integration between 
+developers. 
+Intended 
+AI coding assistant(s) Research, code suggestions, debugging 
+support, test drafting, and documentation 
+assistance. 
+Assistance workflow; subject to review 
+Qwen 2.5 0.5B Candidate for optional on-device advisory 
+output. 
+Unverified experiment 
+ 
+10.1 Data management rules 
+● SQLite is the authoritative local store for application records. 
+● Use database transactions for sales and related stock changes. 
+● Use validation and appropriate keys/constraints to protect critical records. 
+● Keep stock movements distinguishable by type where required for auditability. 
+● Do not store or transmit unnecessary customer or transaction information. 
+● Backup and restore are secondary sprint features unless required by the adviser. 
+10.2 AI-assisted development controls 
+● Use AI tools as assistants, not as autonomous project owners. 
+● Developers must inspect and understand generated code before merging it. 
+● Run relevant tests and manually verify generated database queries, calculations, and security-sensitive code. 
+● Do not paste credentials, private customer information, or other sensitive data into AI tools. 
+● Disclose AI assistance in accordance with the instructor's academic requirements. 
+11. Development Methodology 
+The team will use a lightweight, one-week iterative workflow. Work is divided by feature ownership, but both developers remain 
+responsible for integration and review. The team will integrate frequently rather than postponing integration until the final day. 
+11.1 Working cycle 
+● Agree on the feature and its acceptance condition. 
+● Implement a small, testable slice. 
+● Commit changes to Git and integrate with the shared codebase. 
+● Review the change and run focused tests. 
+● Record defects, blockers, and any scope decisions. 
+11.2 Change control 
+Both developers must agree before adding work that threatens the sprint's core scope. Changes affecting academic scope or 
+approval conditions are referred to the adviser. No separate project manager or formal change-control board is assigned. 
+12. Team Structure and Responsibilities 
+Role Person Responsibilities 
+Full-stack developer John Mark M. Camota Shared requirements, architecture, application 
+development, backend/data work, integration, 
+debugging, testing, and documentation. May 
+lead assigned features. 
+Full-stack developer Cydrex Niño M. Siton Shared requirements, UI/UX, application 
+development, backend/data work, AI feasibility 
+where relevant, integration, debugging, testing, 
+and documentation. May lead assigned 
+features. 
+Revised project plan • 24 November 2026 
+=== page 8 ===
+TindaTrack | Software Development Project Plan v2.0 
+Academic adviser Project adviser/instructor Provides academic guidance, reviews the 
+proposed scope and deliverables, evaluates 
+progress, and approves changes when 
+required. 
+ 
+There are only two developers. Both contribute across the application stack and share responsibility for delivery. Feature leads 
+are working assignments, not separate management positions. The adviser is not responsible for daily task management or 
+development execution. 
+13. One-Week Sprint Plan 
+The sprint consists of five working days. The schedule is a focused implementation plan, not a guarantee that every secondary 
+feature will be completed. Daily priorities may be adjusted by the two developers based on integration and test results. 
+Day Primary focus Expected outcome 
+Day 1 Confirm MVP scope, screen flow, data model, 
+repository setup, and development 
+environment. 
+Agreed scope, initial UI/data design, runnable 
+project foundation. 
+Day 2 Implement SQLite persistence, product 
+catalog, and inventory operations. 
+Products and stock can be created, viewed, 
+and updated locally. 
+Day 3 Implement core POS workflow, sale recording, 
+stock deduction, and validation. 
+A sale can be recorded with correct stock 
+effects. 
+Day 4 Implement low-stock warnings and basic 
+dashboard; integrate any stable secondary 
+feature. 
+Core user flow is connected and visible in the 
+UI. 
+Day 5 Run critical tests, fix high-severity defects, 
+verify offline behavior, prepare demo and digital 
+documentation. 
+Demonstrable build, test evidence, and known-
+limitations list. 
+ 
+13.1 Sprint priority if time is constrained 
+● First: application launches, local persistence works, and product records can be maintained. 
+● Second: sale recording and stock deduction are correct; negative stock is prevented. 
+● Third: low-stock warnings and a basic dashboard work. 
+● Then: credit tracking, unit conversion, advanced reports, notifications, backup/restore, and AI experiments only if core 
+work is stable. 
+14. Resources and Project Budget 
+Resource Use Incremental cash cost 
+Existing developer computers Coding, builds, testing, and documentation. PHP 0.00 
+Existing/borrowed Android device(s) Build and workflow testing. PHP 0.00 
+Flutter, Dart, SQLite, Git Application development and data storage. PHP 0.00 
+VS Code / Android Studio Development environment. PHP 0.00 
+Free AI-assisted development tools Research and development assistance, subject 
+to availability and usage limits. 
+PHP 0.00 target 
+Digital submission Electronic project submission; no printing 
+planned. 
+PHP 0.00 
+Total Target cash expenditure. PHP 0.00 
+ 
+The zero-cash budget assumes the team already has access to required hardware and uses free tools. It excludes any 
+existing ownership cost, electricity, optional internet/data costs, and future deployment expenses. If a required service or 
+device would introduce a cost, the team must seek an alternative or obtain approval before spending. 
+15. Risk Management 
+Risk Impact Response 
+One-week scope is too large. High Protect the MVP priorities and defer secondary 
+features. 
+Integration conflicts between two developers. Medium Use Git, small commits, shared interfaces, and 
+frequent integration. 
+Revised project plan • 24 November 2026 
+=== page 9 ===
+TindaTrack | Software Development Project Plan v2.0 
+Incorrect stock or sales calculations. High Use validation, database transactions, and 
+focused tests. 
+Device/build incompatibility. Medium Build and test early on the available Android 
+device. 
+AI-generated code contains defects. High Require developer review, testing, and 
+understanding before merge. 
+Local AI model is too slow or incompatible. Medium Keep it experimental; use deterministic logic 
+and defer model integration. 
+Data loss on device. High Prioritize local persistence and, if time permits, 
+test backup/restore. 
+Scope changes late in the sprint. Medium Both developers agree on trade-offs; consult 
+adviser for academic scope changes. 
+ 
+The developers review blockers and high-impact risks during daily work. A risk is not considered resolved merely because a 
+workaround is proposed; the relevant workflow must be tested. 
+16. Testing and Quality Assurance 
+Testing will focus on the core workflows and the risks most likely to invalidate the demonstration. Automated tests will be used 
+where practical; otherwise, the developers will execute and record concise manual test cases. 
+Test ID Scenario Expected result 
+TC-01 Create and edit a product. Product details persist after app restart. 
+TC-02 Record a sale for an in-stock product. Sale is saved and stock decreases by the sold 
+quantity. 
+TC-03 Attempt to sell more than available stock. Sale is rejected and no partial stock/sale 
+record remains. 
+TC-04 Change stock through an adjustment. Stock changes by the specified amount and 
+movement is recorded where implemented. 
+TC-05 Set stock at or below the warning threshold. Low-stock warning appears according to the 
+defined boundary rule. 
+TC-06 Disable internet and use core POS/inventory. Core workflows remain available and data 
+persists. 
+TC-07 Restart the application. Previously saved products and transactions 
+remain available. 
+TC-08 Use optional AI output, if implemented. Invalid output is rejected; no direct database 
+mutation occurs. 
+ 
+16.1 Defect priority 
+● Critical: data loss/corruption, incorrect stock deduction, negative stock from a completed sale, or an app failure that blocks 
+the core demonstration. Resolve before declaring the MVP ready. 
+● Major: a core feature behaves incorrectly but a safe workaround exists. Fix if time permits; otherwise document clearly. 
+● Minor: visual or convenience issue that does not affect data integrity or the core workflow. Record for later improvement. 
+The team will retain a concise test record containing the test ID, actual result, pass/fail status, and notes for unresolved 
+defects. 
+17. Project Deliverables 
+● A working Android application build demonstrating the completed MVP features. 
+● Source code repository with the project implementation and commit history. 
+● SQLite database structure and related persistence code. 
+● Implemented product, inventory, and core POS workflows. 
+● Low-stock warning and basic dashboard, if completed within the sprint. 
+● Test cases, actual test results, and known-defects/limitations list. 
+● Revised project plan and concise technical documentation. 
+● AI-use disclosure or AI feasibility notes, as applicable to the instructor's requirements. 
+Features marked Should, Deferred, or Experimental are reported accurately. A proposed feature must not be described as 
+implemented unless it exists in the build and has been tested. 
+Revised project plan • 24 November 2026 
+=== page 10 ===
+TindaTrack | Software Development Project Plan v2.0 
+ 
+Revised project plan • 24 November 2026 
+=== page 11 ===
+TindaTrack | Software Development Project Plan v2.0 
+18. Success Criteria and Approval 
+The project is ready for academic demonstration when the implemented MVP satisfies the applicable requirements below. This 
+section is a concise acceptance checklist; the detailed behavior remains defined in Sections 7 and 8. 
+Acceptance area Traceability reference 
+Product records and inventory operations FR-01, FR-02, FR-05 
+Sales recording and stock integrity FR-03, FR-04; NFR-03, NFR-04 
+Low-stock warning FR-06 
+Basic dashboard and summaries FR-07 
+Offline core workflows FR-08; NFR-01 
+Local data protection and usability NFR-05, NFR-07 
+Optional AI safety, only if enabled FR-15, FR-16; NFR-08 
+ 
+The team must also be able to launch the application, demonstrate the completed workflows, explain the main design 
+decisions, and disclose incomplete or experimental features. 
+18.1 Review and sign-off 
+This plan is submitted for academic review. Approval confirms the proposed direction and scope; it does not certify that the 
+application has already been implemented or tested. 
+Role Name Signature/date 
+Developer John Mark M. Camota ____________________________ 
+Developer Cydrex Niño M. Siton ____________________________ 
+Adviser / Instructor ____________________________ ____________________________ 
+ 
+Appendix A. Key Decisions 
+Topic Decision 
+Project duration One-week sprint / five working days. 
+Team Two full-stack developers; no separate project manager. 
+Adviser Academic guidance and review/approval where required. 
+Budget PHP 0.00 cash target; existing equipment and free tools. 
+Submission Digital submission; no printing planned. 
+Platform Android-first; exact compatibility to be verified. 
+Core operation Offline-first local POS and inventory. 
+AI-assisted development Used to assist development tasks; generated output reviewed and 
+tested by developers. 
+AI inside the application Optional experiment; not a dependency for core workflows. 
+Candidate local model Qwen 2.5 0.5B, unverified and not a committed deliverable. 
+Receipt OCR / voice input Deferred / outside the one-week commitment. 
+ 
+ 
+Revised project plan • 24 November 2026 
+=== page 12 ===
+TindaTrack | Software Development Project Plan v2.0 
+Appendix B. Open Validation Items 
+● Confirm the available Android test device(s), OS version, RAM, and storage. 
+● Confirm the final low-stock threshold rule and boundary behavior. 
+● Confirm the database schema and required constraints for the MVP. 
+● Confirm whether credit sales are included in the sprint after the core cash-sale workflow is stable. 
+● If local AI is tested, identify the exact model artifact/runtime and measure compatibility, memory, latency, and output 
+quality. 
+● Confirm instructor requirements for project format and AI-use disclosure. 
+Appendix C. Terminology 
+Term Definition 
+MVP Minimum viable product: the smallest working feature set selected for 
+the sprint demonstration. 
+Offline-first Core application functions and records are available locally without a 
+continuous internet connection. 
+AI-assisted development Use of AI tools to support development tasks while developers retain 
+responsibility for review and decisions. 
+Application-level AI AI functionality included in the delivered application, distinct from AI tools 
+used to help write the software. 
+Inventory adjustment A stock correction or change that is not automatically treated as a 
+restock. 
+Low-stock threshold The stock level at which the application displays a warning. 
+Advisory recommendation A suggestion for owner consideration; it is not an automatic order or 
+stock update. 
+ 
+Revised project plan • 24 November 2026 

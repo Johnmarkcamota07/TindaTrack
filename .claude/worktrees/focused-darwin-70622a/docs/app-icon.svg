@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="TindaTrack App Icon">
+  <defs>
+    <radialGradient id="forestGlow" cx="35%" cy="28%" r="75%">
+      <stop offset="0%" stop-color="#115847"/>
+      <stop offset="60%" stop-color="#0B4235"/>
+      <stop offset="100%" stop-color="#062B22"/>
+    </radialGradient>
+    <linearGradient id="mintSpark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <!-- App Icon Base -->
+  <rect width="1024" height="1024" rx="224" fill="url(#forestGlow)"/>
+
+  <!-- Bespoke Sari-Sari Awning + T-Handle Cart Mark -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="44" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Stylized 'T' Push Handle + Left Cart Spine -->
+    <path d="M 210 340 H 295 L 368 625 H 668"/>
+    <!-- Right Basket Wall -->
+    <path d="M 668 625 L 728 455"/>
+  </g>
+
+  <!-- Sari-Sari Store Awning Canopy (integrated over cart) -->
+  <path
+    d="M 326 300 C 326 278 344 260 366 260 H 674 C 696 260 714 278 714 300 L 748 392 C 748 424 722 448 690 448 C 668 448 648 435 638 416 C 628 435 608 448 584 448 C 560 448 540 435 530 416 C 520 435 500 448 476 448 C 452 448 432 435 422 416 C 412 435 392 448 370 448 C 338 448 312 424 312 392 Z"
+    fill="#FFFFFF"
+  />
+
+  <!-- Awning Stripes (cutout in forest pine for distinct sari-sari identity) -->
+  <path d="M 412 260 L 392 396" stroke="#0B4235" stroke-width="26" stroke-linecap="round"/>
+  <path d="M 520 260 V 396" stroke="#0B4235" stroke-width="26" stroke-linecap="round"/>
+  <path d="M 628 260 L 648 396" stroke="#0B4235" stroke-width="26" stroke-linecap="round"/>
+
+  <!-- Mint Accent Data/Scan Bar inside Cart -->
+  <rect x="424" y="515" width="184" height="36" rx="18" fill="url(#mintSpark)"/>
+
+  <!-- Cart Wheels -->
+  <circle cx="404" cy="726" r="44" fill="#FFFFFF"/>
+  <circle cx="634" cy="726" r="44" fill="#FFFFFF"/>
+  <circle cx="634" cy="726" r="18" fill="#10B981"/>
+
+  <!-- Signature AI 4-Point Sparkle Accent -->
+  <path
+    d="M 792 178 C 796 226 814 244 862 248 C 814 252 796 270 792 318 C 788 270 770 252 722 248 C 770 244 788 226 792 178 Z"
+    fill="url(#mintSpark)"
+  />
+  <!-- Secondary Mini Sparkle -->
+  <path
+    d="M 862 326 C 864 346 872 354 892 356 C 872 358 864 366 862 386 C 860 366 852 358 832 356 C 852 354 860 346 862 326 Z"
+    fill="#34D399"
+  />
+</svg>

@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1200" height="820" fill="#EDF3F1"/>
+  <text x="60" y="52" font-size="22" font-weight="700" fill="#082321">TindaTrack — Minimal / clean direction</text>
+  <text x="60" y="76" font-size="13" fill="#6A817C">Few elements · short labels · lots of whitespace · one job per screen</text>
+
+  <!-- ============ Dashboard ============ -->
+  <g transform="translate(60,110)">
+    <text x="130" y="14" font-size="15" font-weight="700" fill="#082321" text-anchor="middle">Home</text>
+    <text x="130" y="32" font-size="11" fill="#6A817C" text-anchor="middle">Sales number + only what needs action</text>
+    <rect x="0" y="46" width="260" height="540" rx="28" fill="#FFFFFF" stroke="#C9D8D3"/>
+
+    <text x="16" y="92" font-size="11" fill="#6A817C">Sales today</text>
+    <text x="16" y="126" font-size="32" font-weight="800" fill="#082321">₱1,250</text>
+    <text x="16" y="148" font-size="10" fill="#11C9A0" font-weight="600">↑ 12% this week</text>
+
+    <!-- divider line -->
+    <line x1="16" y1="172" x2="244" y2="172" stroke="#E3ECE8"/>
+
+    <!-- two needs-action rows only -->
+    <text x="16" y="204" font-size="11" font-weight="700" fill="#082321">Needs attention</text>
+
+    <g>
+      <rect x="16" y="218" width="228" height="56" rx="14" fill="#F3F8F6"/>
+      <text x="32" y="242" font-size="11" fill="#082321" font-weight="600">5 items low on stock</text>
+      <text x="32" y="260" font-size="9" fill="#6A817C">Tap to restock</text>
+      <text x="232" y="250" font-size="14" fill="#C9D8D3">›</text>
+    </g>
+    <g>
+      <rect x="16" y="282" width="228" height="56" rx="14" fill="#F3F8F6"/>
+      <text x="32" y="306" font-size="11" fill="#082321" font-weight="600">₱840 in unpaid credit</text>
+      <text x="32" y="324" font-size="9" fill="#6A817C">3 customers</text>
+      <text x="232" y="314" font-size="14" fill="#C9D8D3">›</text>
+    </g>
+
+    <!-- AI one-liner only -->
+    <rect x="16" y="354" width="228" height="48" rx="14" fill="#DDF7EF"/>
+    <text x="32" y="375" font-size="9.5" fill="#082321" font-weight="700">✦ Restock Milo before the weekend</text>
+    <text x="32" y="391" font-size="8.5" fill="#6A817C">Est. cost ₱350</text>
+
+    <!-- recent sales, single simple list -->
+    <text x="16" y="434" font-size="11" font-weight="700" fill="#082321">Recent</text>
+    <text x="32" y="458" font-size="10" fill="#6A817C">2:14 pm · ₱95</text>
+    <text x="32" y="478" font-size="10" fill="#6A817C">1:52 pm · ₱60 · Ana (credit)</text>
+    <text x="32" y="498" font-size="10" fill="#6A817C">11:40 am · ₱35</text>
+
+    <!-- nav -->
+    <path d="M0 526 h80 a50 30 0 0 1 100 0 h80 v60 h-260 z" fill="#063A34"/>
+    <g font-size="10" text-anchor="middle">
+      <text x="26" y="556" fill="#11C9A0" font-weight="700">Home</text>
+      <text x="76" y="556" fill="#E0ECE8">Chat</text>
+      <text x="126" y="556" fill="#E0ECE8">Items</text>
+      <text x="186" y="556" fill="#E0ECE8">Credit</text>
+      <text x="234" y="556" fill="#E0ECE8">Setup</text>
+    </g>
+    <circle cx="130" cy="530" r="24" fill="#11C9A0"/>
+    <text x="130" y="534" font-size="9" font-weight="800" fill="#082321" text-anchor="middle">POS</text>
+  </g>
+
+  <!-- ============ POS ============ -->
+  <g transform="translate(470,110)">
+    <text x="130" y="14" font-size="15" font-weight="700" fill="#082321" text-anchor="middle">POS</text>
+    <text x="130" y="32" font-size="11" fill="#6A817C" text-anchor="middle">Tap to add · big buttons · nothing else</text>
+    <rect x="0" y="46" width="260" height="540" rx="28" fill="#FFFFFF" stroke="#C9D8D3"/>
+
+    <rect x="16" y="70" width="228" height="38" rx="12" fill="#F3F8F6"/>
+    <text x="30" y="94" font-size="11" fill="#6A817C">Search product</text>
+
+    <!-- simple list rows instead of grid: faster to scan -->
+    <g>
+      <rect x="16" y="120" width="228" height="56" rx="12" fill="#F3F8F6"/>
+      <text x="32" y="144" font-size="11" font-weight="600" fill="#082321">Milo 25g</text>
+      <text x="32" y="162" font-size="10" fill="#063A34" font-weight="700">₱12</text>
+      <circle cx="226" cy="148" r="13" fill="#11C9A0"/>
+      <text x="226" y="152" font-size="13" font-weight="800" fill="#082321" text-anchor="middle">+</text>
+    </g>
+    <g>
+      <rect x="16" y="184" width="228" height="56" rx="12" fill="#F3F8F6"/>
+      <text x="32" y="208" font-size="11" font-weight="600" fill="#082321">Sardines</text>
+      <text x="32" y="226" font-size="10" fill="#063A34" font-weight="700">₱25</text>
+      <circle cx="226" cy="212" r="13" fill="#11C9A0"/>
+      <text x="226" y="216" font-size="13" font-weight="800" fill="#082321" text-anchor="middle">+</text>
+    </g>
+    <g>
+      <rect x="16" y="248" width="228" height="56" rx="12" fill="#F3F8F6"/>
+      <text x="32" y="272" font-size="11" font-weight="600" fill="#082321">Coffee 3-in-1</text>
+      <text x="32" y="290" font-size="10" fill="#063A34" font-weight="700">₱9</text>
+      <circle cx="226" cy="276" r="13" fill="#11C9A0"/>
+      <text x="226" y="280" font-size="13" font-weight="800" fill="#082321" text-anchor="middle">+</text>
+    </g>
+    <g>
+      <rect x="16" y="312" width="228" height="56" rx="12" fill="#F3F8F6"/>
+      <text x="32" y="336" font-size="11" font-weight="600" fill="#082321">Rice 1kg</text>
+      <text x="32" y="354" font-size="10" fill="#063A34" font-weight="700">₱55</text>
+      <circle cx="226" cy="340" r="13" fill="#11C9A0"/>
+      <text x="226" y="344" font-size="13" font-weight="800" fill="#082321" text-anchor="middle">+</text>
+    </g>
+
+    <!-- one pinned bar: total IS the cart -->
+    <rect x="16" y="466" width="228" height="52" rx="16" fill="#063A34"/>
+    <text x="32" y="498" font-size="13" font-weight="800" fill="#FFFFFF">3 items · ₱78</text>
+    <rect x="186" y="478" width="48" height="28" rx="14" fill="#11C9A0"/>
+    <text x="210" y="497" font-size="10" font-weight="800" fill="#082321" text-anchor="middle">Sell</text>
+
+    <!-- nav -->
+    <path d="M0 526 h80 a50 30 0 0 1 100 0 h80 v60 h-260 z" fill="#063A34"/>
+    <g font-size="10" text-anchor="middle">
+      <text x="26" y="556" fill="#E0ECE8">Home</text>
+      <text x="76" y="556" fill="#E0ECE8">Chat</text>
+      <text x="126" y="556" fill="#E0ECE8">Items</text>
+      <text x="186" y="556" fill="#E0ECE8">Credit</text>
+      <text x="234" y="556" fill="#E0ECE8">Setup</text>
+    </g>
+    <circle cx="130" cy="530" r="24" fill="#11C9A0"/>
+    <text x="130" y="534" font-size="9" font-weight="800" fill="#082321" text-anchor="middle">POS</text>
+  </g>
+
+  <!-- ============ Chat ============ -->
+  <g transform="translate(880,110)">
+    <text x="130" y="14" font-size="15" font-weight="700" fill="#082321" text-anchor="middle">Chat</text>
+    <text x="130" y="32" font-size="11" fill="#6A817C" text-anchor="middle">One question field · replies as plain sentences</text>
+    <rect x="0" y="46" width="260" height="540" rx="28" fill="#FFFFFF" stroke="#C9D8D3"/>
+
+    <text x="16" y="82" font-size="12" font-weight="800" fill="#082321">Store chat</text>
+
+    <!-- bubbles -->
+    <rect x="90" y="100" width="154" height="56" rx="16" fill="#063A34"/>
+    <text x="102" y="122" font-size="9.5" fill="#FFFFFF">Kumusta ang tinda</text>
+    <text x="102" y="140" font-size="9.5" fill="#FFFFFF">today?</text>
+
+    <rect x="16" y="168" width="196" height="72" rx="16" fill="#F3F8F6"/>
+    <text x="28" y="190" font-size="9.5" fill="#082321">₱1,250 sales, 18 sales made.</text>
+    <text x="28" y="208" font-size="9.5" fill="#082321">5 items need restocking.</text>
+    <text x="28" y="226" font-size="8.5" fill="#6A817C">10:02 am</text>
+
+    <rect x="90" y="252" width="154" height="56" rx="16" fill="#063A34"/>
+    <text x="102" y="274" font-size="9.5" fill="#FFFFFF">What should I buy</text>
+    <text x="102" y="292" font-size="9.5" fill="#FFFFFF">for the weekend?</text>
+
+    <rect x="16" y="320" width="196" height="72" rx="16" fill="#F3F8F6"/>
+    <text x="28" y="342" font-size="9.5" fill="#082321">Milo (12 pcs) and Sunshine</text>
+    <text x="28" y="360" font-size="9.5" fill="#082321">(24 pcs) — around ₱350.</text>
+    <text x="28" y="378" font-size="8.5" fill="#6A817C">10:02 am</text>
+
+    <!-- input -->
+    <rect x="16" y="488" width="164" height="40" rx="20" fill="#F3F8F6"/>
+    <text x="30" y="513" font-size="10" fill="#6A817C">Ask anything…</text>
+    <circle cx="212" cy="508" r="19" fill="#11C9A0"/>
+    <text x="212" y="513" font-size="12" font-weight="800" fill="#082321" text-anchor="middle">↑</text>
+
+    <!-- nav -->
+    <path d="M0 526 h80 a50 30 0 0 1 100 0 h80 v60 h-260 z" fill="#063A34"/>
+    <g font-size="10" text-anchor="middle">
+      <text x="26" y="556" fill="#E0ECE8">Home</text>
+      <text x="76" y="556" fill="#11C9A0" font-weight="700">Chat</text>
+      <text x="126" y="556" fill="#E0ECE8">Items</text>
+      <text x="186" y="556" fill="#E0ECE8">Credit</text>
+      <text x="234" y="556" fill="#E0ECE8">Setup</text>
+    </g>
+    <circle cx="130" cy="530" r="24" fill="#11C9A0"/>
+    <text x="130" y="534" font-size="9" font-weight="800" fill="#082321" text-anchor="middle">POS</text>
+  </g>
+
+  <text x="60" y="716" font-size="12" font-weight="600" fill="#082321">Design rules applied</text>
+  <text x="60" y="736" font-size="11" fill="#6A817C">· One big number per screen · actions are rows, not buttons everywhere · icons + short labels, no paragraphs</text>
+  <text x="60" y="756" font-size="11" fill="#6A817C">· Shorter nav names (Items, Credit, Setup) · AI speaks in one-line advice, not cards full of text</text>
+</svg>
