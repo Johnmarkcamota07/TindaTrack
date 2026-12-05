@@ -1,6 +1,6 @@
 name: tindatrack
 description: An AI-Assisted, Offline-First Point-of-Sale and Inventory Management System for Sari-Sari Stores
-version: 1.0.68+1
+version: 1.0.69+1
 
 environment:
   sdk: '>=3.13.0 <4.0.0'
@@ -33,6 +33,7 @@ dependencies:
   flutter_animate: ^4.5.0
   gap: ^3.0.1
   flutter_hooks: ^0.20.5
+  open_filex: ^4.4.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

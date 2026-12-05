@@ -1,123 +1,100 @@
 # Handoff
 
 > Generated: 2026-12-05  
-> Project: TindaTrack (Flutter inventory management app)  
-> Session summary: Complete overhaul of toast notification and dialog systems across 6 phases
+> Project: C:\SIL\TindaTrack (Flutter POS app, Windows, Android device target)  
+> Session summary: Fixed the black-screen-after-save bug (Navigator double-pop in FormDialogShell callbacks), then modularized StoreService into mixins with a checkout N+1 fix. Nothing committed. Queued refactor plan items #2–#6 remain.
 
 ## Goal
 
-The user requested a complete overhaul of the TindaTrack Flutter app's notification and dialog systems. The end state is a modern, consistent UI foundation with:
-- Global animated toast notifications using `toastification` package
-- All packages updated to latest compatible versions
-- Unified dialog architecture (`DialogShell` + `FormDialogShell`) using `flutter_animate`, `gap`, `flutter_hooks`
-- All existing dialogs migrated to the new architecture across 4 screen files
-- Zero analysis issues and all tests passing
+TindaTrack is a Flutter POS app for a sari-sari store. This session had two objectives, both completed:
+
+1. **Fix the black screen bug** that occurred after saving a form in `FormDialogShell` (product/customer/payment updates). Logcat showed the app surface being destroyed after save.
+2. **Modularization plan** (user said "we'll do number 1 first" — item #1 is done, items #2–#6 are queued). The plan came from a prior session's "check for functions we could still modularize to enhance performance and lessen spaghetti code".
+
+The end state: cleaner, modular code with performance fixes, all verified by `flutter analyze` (clean) and `flutter test` (150 tests passing). User commits explicitly when asked — do NOT commit unprompted.
 
 ## Current State
 
-**Working:**
-- Global `ToastificationWrapper` at root of widget tree (lib/main.dart:28-35) rendering toasts above modals/dialogs/bottom sheets
-- `AppToast` static helper (lib/data/toast_helper.dart) with success/error/info/warning methods, slideFromBottom animation, 3s duration, max 3 toasts
-- All 150 packages updated to latest compatible versions (pubspec.yaml, pubspec.lock deleted and regenerated)
-- Legacy `toast()` calls in store_helpers.dart forward to `AppToast.error()` for backward compatibility
-- `DialogShell` stateless layout wrapper for simple dialogs (lib/presentation/widgets/dialog_shell.dart:10-58)
-- `FormDialogShell` stateful form wrapper with validation, loading state, shake animation, PopScope protection (lines 62-173)
-- Convenience helpers: `showConfirmDialog`, `showInputDialog`, `showSelectionDialog` (lines 179-331)
-- Custom `_RadioTile` widget replacing deprecated `RadioListTile` (lines 385-443)
-- Settings screen: 3 confirmation dialogs → `showConfirmDialog`, 3 DropdownButtonFormFields → `showSelectionDialog`
-- Product barcode dialogs: migrated to `DialogShell` (product_barcode_dialogs.dart)
-- Stock dialogs: 4 dialogs migrated to `DialogShell`/`FormDialogShell` with HookWidget pattern (stock_dialogs.dart)
-- Store dialogs: 6 dialogs migrated to `DialogShell`/`FormDialogShell` with HookWidget pattern (store_dialogs.dart)
-- `flutter analyze` → 0 issues
-- `flutter test` → 150 tests pass
+**Working (verified this session):**
+- `flutter analyze` → "No issues found! (ran in 5.7s)"
+- `flutter test` → "00:14 +150: All tests passed!" (exit 0)
+- FormDialogShell black-screen fix complete:
+  - The shell owns the **only** pop after `onSave()` completes (dialog_shell.dart `_FormDialogShellState._handleSave`).
+  - Callbacks never call `Navigator.pop` themselves; validation failures throw `StoreException('message')` and the shell shows a single toast + shake.
+  - Shell API: `popResult: () => controller.text` (value popped on success, default `true`) and `closeOnSave: false` (for dialogs that stay open across repeated saves — used by the units dialog).
+  - Widget-level `shakeTrigger`/`.animate().shakeX()` code is deleted; the shell owns the shake (lines ~189-193 of dialog_shell.dart, keyed on its own `_shakeTrigger`).
+- StoreService split into mixins (item #1 of the modularization plan):
+  - `lib/data/store_service.dart` (846 lines, was 1588) — `StoreService` class now `with StoreServiceReturns, StoreServiceProducts, StoreServiceInventory, StoreServiceCustomers, StoreServiceCheckout`.
+  - Mixin files: `store_service_returns.dart` (227), `store_service_products.dart` (350), `store_service_inventory.dart` (205), `store_service_customers.dart` (61), `store_service_checkout.dart` (180).
+  - Checkout N+1 fixed: batched `IN` queries for products + inventory for the whole cart instead of 2 queries per line (store_service_checkout.dart:42-64).
 
-**Broken:** Nothing — all phases complete and verified.
+**Broken / outstanding:**
+- Nothing broken. All queued plan items (#2–#6) not started. Nothing committed — the working tree holds all of this uncommitted.
 
 ## Files in Play
 
 | File | Why It Matters |
 |------|---------------|
-| `lib/main.dart` | Root widget tree with ToastificationWrapper; fixed ambiguous imports between flutter/material.dart and material_ui |
-| `lib/data/toast_helper.dart` | NEW — AppToast static helper with toastification.show() |
-| `lib/presentation/screens/store_helpers.dart` | Legacy toast() wrapper forwarding to AppToast.error(); peso() currency formatter |
-| `lib/presentation/widgets/dialog_shell.dart` | NEW — Complete DialogShell + FormDialogShell + helpers architecture |
-| `lib/presentation/screens/settings_screen.dart` | MIGRATED — 3 confirm dialogs, 3 selection dialogs using new system |
-| `lib/presentation/screens/product_barcode_dialogs.dart` | MIGRATED — 2 dialogs using DialogShell |
-| `lib/presentation/screens/stock_dialogs.dart` | MIGRATED — 4 dialogs using DialogShell/FormDialogShell with HookWidget |
-| `lib/presentation/screens/store_dialogs.dart` | MIGRATED — 6 dialogs using DialogShell/FormDialogShell with HookWidget |
-| `pubspec.yaml` | Added flutter_animate ^4.5.0, gap ^3.0.1, flutter_hooks ^0.20.5, toastification ^3.2.2 |
-| `pubspec.lock` | Deleted and regenerated to upgrade 150 packages |
+| `lib/presentation/widgets/dialog_shell.dart` (465 lines) | `DialogShell`, `FormDialogShell`, `showConfirmDialog`, `showInputDialog`, `showSelectionDialog`. Shell owns pop + error toast + shake. `showInputDialog` creates/disposes the TextEditingController via `.whenComplete(controller.dispose)`. |
+| `lib/presentation/screens/stock_dialogs.dart` | `quantityDialog` (`_QuantityDialogWidget`) and units dialog (`_UnitsDialogWidget`, `closeOnSave: false`) fixed this session; dead shake code removed; `flutter_animate` import removed. |
+| `lib/presentation/screens/store_dialogs.dart` (751 lines) | `_ProductDialogWidget`, `_CustomerDialogWidget`, `_PaymentDialogWidget` — already clean (no manual pops, no try/catch); untouched this session. FormDialogShell usages at ~lines 330, 630, 732. |
+| `lib/data/store_service.dart` (846 lines) | Main service, mixes in the 5 mixins. |
+| `lib/data/store_service_checkout.dart` | Checkout mixin; transactional cart with batched queries, unique receipt `TT-<microseconds>` with `-N` suffix loop, credit charge + credit_transactions. |
+| `lib/data/store_service_products.dart` / `_inventory.dart` / `_customers.dart` / `_returns.dart` | Other mixins from the split. |
+| `lib/presentation/screens/store_analytics_section.dart` (1016 lines) | Target of queued plan item #3 (split into smaller sections). |
+| `lib/presentation/screens/chat_page.dart` (1040 lines) | Target of queued plan item #4 (split). |
+| `lib/data/ai_interpreter.dart` (833 lines) | Target of queued plan item #5 (extract prompts). |
+| `lib/presentation/screens/products_page.dart` | Calls `quantityDialog`/`showProductDialog` at lines 77, 80, 102, 152, 411 with `widget.onChanged` as done/onSaved callback (runs before the shell pops). |
 
 ## What Has Been Tried (and Why It Failed)
 
-### Attempt 1: toastification ^6.0.0
-- **What:** Tried to use toastification v6.0.0 as specified in requirements
-- **Why it failed:** Package v6.0.0 doesn't exist on pub.dev; latest is 3.x series
-- **Fix:** Used toastification ^3.2.2 (latest 3.x)
+### The user's pasted diagnosis was partially wrong
+- **What:** The pasted fix request claimed `_ProductDialogWidget.handleSave`, `_CustomerDialogWidget.handleSave`, `_PaymentDialogWidget.handleSave` call `Navigator.pop(context)` manually.
+- **Why it matters:** Full-file reads showed they do NOT — those three were already clean. The real double-pop sites were `_QuantityDialogWidget` (stock_dialogs.dart) and `_InputDialogWidget` (dialog_shell.dart). Don't go hunting for pops in the three store_dialogs widgets; they're fine.
 
-### Attempt 2: Package upgrades with locked pubspec.lock
-- **What:** Ran `flutter pub get` to upgrade packages
-- **Why it failed:** 9 packages constrained by lockfile, preventing upgrades
-- **Fix:** Deleted pubspec.lock and re-ran `flutter pub get`
+### Naively removing pops from the units dialog would have changed UX
+- **What:** Removing manual flow control from `_UnitsDialogWidget.handleAddUnit` would close the multi-add units dialog after each "Add unit" save.
+- **Fix:** Added `closeOnSave` option (default true) to FormDialogShell; units dialog passes `closeOnSave: false`.
 
-### Attempt 3: Import path in store_helpers.dart
-- **What:** Used relative import `../toast_helper.dart`
-- **Why it failed:** Wrong path depth — toast_helper.dart is in lib/data/, store_helpers.dart is in lib/presentation/screens/
-- **Fix:** Changed to `../../data/toast_helper.dart`
+### Naively removing pops from the input dialog would have changed the return API
+- **What:** `showInputDialog` returns `Future<String?>`; the shell pops `true` (bool) by default, so deleting the widget's manual pop would break the return value.
+- **Fix:** Added `popResult` callback to FormDialogShell; input dialog passes `popResult: () => controller.text`. Also moved controller ownership from the HookWidget (`useTextEditingController`) up to `showInputDialog` (creates + disposes via `.whenComplete`).
 
-### Attempt 4: Ambiguous imports in main.dart
-- **What:** Both flutter/material.dart and material_ui export showDialog, MaterialApp, Navigator
-- **Why it failed:** Compiler couldn't resolve which to use
-- **Fix:** Added comprehensive hide clause to flutter/material.dart import and prefixed material_ui symbols
-
-### Attempt 5: Deprecated flutter/material.dart usage
-- **What:** Multiple files imported flutter/material.dart triggering deprecated_member_use warnings
-- **Why it failed:** Flutter 3.x+ deprecates this import path
-- **Fix:** Replaced with material_ui/material_ui.dart and flutter/widgets.dart where needed
-
-### Attempt 6: Ambiguous imports in stock_dialogs.dart
-- **What:** Both flutter/material.dart and material_ui imported
-- **Why it failed:** Same ambiguous export conflict
-- **Fix:** Removed flutter/material.dart import entirely (all symbols from material_ui)
-
-### Attempt 7: Various type/null errors in store_dialogs.dart
-- **What:** Missing peso import, nullable list access without checks, type mismatches, void result usage
-- **Why it failed:** Migration introduced issues not caught until analyze
-- **Fix:** Added peso import, null checks (!), fixed Function signature, fixed void result handling
-
-### Attempt 8: Lint warnings in dialog_shell.dart
-- **What:** use_null_aware_elements lint on lines 34 and 122 (if (leading != null) leading!)
-- **Why it failed:** Lint prefers `leading?` over explicit null check + bang
-- **Fix:** Added `// ignore: use_null_aware_elements` comments (pattern used elsewhere in codebase)
+### Dead-code cleanup was left half-done once
+- **What:** Deleted the `shakeTrigger` useState in `_QuantityDialogWidget` but left its `.animate(key: ValueKey(shakeTrigger.value)).shakeX(...)` wrapper referencing the deleted variable → analyzer error. A later window also fell into ~15 redundant identical Reads without editing.
+- **Fix:** Finished cleanup (removed both wrappers, the units dialog useState, and the `flutter_animate` import; removed unused `initialValue` param from `_InputDialogWidget`). Lesson: verify the whole dependency chain of deleted code in the same pass, and go straight to edits when targets are already verified.
 
 ## Current Best Theory
 
-All work is complete. The architecture is solid:
-- Toast system: Global overlay → AppToast static methods → all call sites work
-- Dialog system: DialogShell (simple) + FormDialogShell (forms) → 4 screen files fully migrated
-- Package ecosystem: Fully updated, no conflicts
-- Code quality: Zero analysis issues, 150 tests passing
+The FormDialogShell ownership pattern is correct and proven: shell validates → shell sets submitting → callback runs pure business logic (throws `StoreException` on bad input) → shell pops with `popResult?.call() ?? true` on success, or resets + shakes + toasts once on error. Apply this same pattern to any future dialog work. The modularization plan's mixin approach worked well for StoreService; the remaining plan items (#2–#6) should follow the same extract-and-verify rhythm (extract → `flutter analyze` → `flutter test` → report, no commit).
 
-No further action needed unless user requests additional features.
+## Next Steps — the queued modularization plan
 
-## Next Steps
+The plan (from the prior session) is itemized as follows. Item #1 is DONE. Always verify after each item; never commit unless the user asks.
 
-1. **No immediate steps required** — all 6 phases complete and verified
-2. If user requests new features: consider the modularization opportunities identified in Phase 4 (8 extraction candidates prioritized)
-3. If running in fresh session: verify with `flutter analyze` and `flutter test`
+1. **DONE — StoreService mixin split + checkout N+1 fix** (store_service.dart 1588→846 + 5 mixin files).
+2. **Extract threshold logic + shared inventory-join SQL constant** — in store_service.dart, the low-stock threshold revaluation (`revaluateThresholdInTransaction` and its non-transaction sibling) repeats an inventory-join SQL pattern across mixins. Extract one shared SQL constant / helper so products/inventory/checkout mixins reuse it. Restock rule: restock quantity threshold is 10% (from project plan PDF page 4).
+3. **Split store_analytics_section.dart (1016 lines)** into smaller widget files (new files over edits — each extracted section goes into its own new file).
+4. **Split chat_page.dart (1040 lines)** the same way.
+5. **ai_interpreter.dart (833 lines): extract prompt strings** into a separate prompts file.
+6. **Cleanups** (leftover small items from the original audit; re-run the audit if the list is unclear).
+
+Concretely for a fresh session: start with item #2. Read `lib/data/store_service.dart` and all 5 mixin files, find every inventory-join SQL fragment and the two threshold-revaluation methods, extract the shared constant/helper into a new file (user rule: new files over edits — for extraction targets ask first or keep it inside the existing mixin files if ambiguous), then run `flutter analyze` + `flutter test` (150 must pass).
 
 ## Key Constraints
 
-- User preference: "New files over edits" — new feature code goes in new files; ask before touching existing files (from memory)
-- Use `material_ui` package instead of deprecated `flutter/material.dart`
-- Use `flutter_hooks` (HookWidget, useTextEditingController, useFocusNode, useState, useMemoized, useEffect) for automatic lifecycle disposal
-- Use `flutter_animate` for declarative shake animations on validation failure
-- Use `gap` for clean layout spacing
-- Use `showSelectionDialog` pattern with InkWell + InputDecorator to replace DropdownButtonFormField
-- Use SegmentedButton for mode switching (Add stock/Correct stock)
-- Use custom `_RadioTile` widget replacing deprecated RadioListTile
+- **New files over edits**: user's standing rule — new feature code goes in new files; ask before touching existing files. (The dialog fix and mixin split were user-authorized edits.)
+- **No commits unless the user asks.** Everything from this session is uncommitted on `main`.
+- **Commit attribution**: end commit messages with `Co-Authored-By: Claude Opus 4.5 <noreply@anthropic.com>`; PR descriptions end with the Claude Code badge line.
+- **material_ui import**: use `package:material_ui/material_ui.dart` as the material import.
+- **flutter_hooks**: HookWidget with `useState`, `useTextEditingController`, `useFocusNode`, `useEffect`, `useMemoized`.
+- **StoreService access**: `sl<StoreService>()` via GetIt; errors are `StoreException('message')` — the shell strips the `'Exception: '` prefix for the toast.
+- **AppUpdateCheck** is a LazySingletonAsync: `await sl.getAsync<AppUpdateCheck>()`.
+- **Verify every change**: `flutter analyze` (must be clean) + `flutter test` (150 tests).
+- Device runs APK v1.0.65, which predates the mixin refactor — the refactor has never been built into an APK; a new build is needed to device-test the mixin/checkout changes.
+- claude-mem may pause memory-saving on Gemini quota; don't restart the worker, just mention it.
 
 ## Memory Pointers
 
-- Observations: Session timeline covers all 6 phases with implementation details
-- Searches worth re-running: `toastification`, `DialogShell`, `FormDialogShell`, `flutter_hooks` for related patterns
+- Observations: #21 — removed duplicated method blocks in store_service.dart (mixin split); #22 — exposed revaluateThresholdInTransaction in store service (needed by checkout mixin); #3 — inventory reorder level and restock quantity logic in store service; #4/#5 — the 10% threshold rule and its exact text are on page 4 of the project plan PDF.
+- Searches worth re-running: `store_service mixins split`, `threshold revaluation inventory SQL`, `FormDialogShell double pop black screen`.

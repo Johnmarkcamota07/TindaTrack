@@ -1,4 +1,3 @@
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:gap/gap.dart';
 import 'package:intl/intl.dart';
@@ -190,7 +189,6 @@ class _QuantityDialogWidget extends HookWidget {
     final qtyController = useTextEditingController();
     final noteController = useTextEditingController();
     final unitId = useState<int?>(null);
-    final shakeTrigger = useState<int>(0);
 
     int getRatio() {
       for (final u in units) {
@@ -205,7 +203,8 @@ class _QuantityDialogWidget extends HookWidget {
     if (entered != null && entered != 0) {
       try {
         final base = UnitConversion.toBase(entered, getRatio());
-        newStock = (product['stock'] as int) + (restock.value ? base.abs() : base);
+        newStock =
+            (product['stock'] as int) + (restock.value ? base.abs() : base);
         preview = '${base.abs()} $baseUnit';
       } on StoreException catch (e) {
         preview = e.message;
@@ -217,35 +216,23 @@ class _QuantityDialogWidget extends HookWidget {
     Future<void> handleSave() async {
       final n = int.tryParse(qtyController.text.trim());
       if (n == null) {
-        shakeTrigger.value++;
-        AppToast.error('Enter a whole number.');
-        return;
+        throw const StoreException('Enter a whole number.');
       }
       final movementNote = restock.value
           ? noteController.text
           : selectedReason.value == 'Other'
-              ? noteController.text
-              : noteController.text.trim().isEmpty
-                  ? selectedReason.value
-                  : noteController.text;
-      try {
-        await sl<StoreService>().changeStock(
-          productId,
-          n,
-          restock: restock.value,
-          note: movementNote,
-          unitId: unitId.value,
-        );
-        if (context.mounted) {
-          Navigator.of(context).pop();
-          onSaved();
-        }
-      } catch (e) {
-        if (context.mounted) {
-          shakeTrigger.value++;
-          AppToast.error(e.toString().replaceFirst('Exception: ', ''));
-        }
-      }
+          ? noteController.text
+          : noteController.text.trim().isEmpty
+          ? selectedReason.value
+          : noteController.text;
+      await sl<StoreService>().changeStock(
+        productId,
+        n,
+        restock: restock.value,
+        note: movementNote,
+        unitId: unitId.value,
+      );
+      onSaved();
     }
 
     return FormDialogShell(
@@ -294,18 +281,13 @@ class _QuantityDialogWidget extends HookWidget {
                     children: [
                       const Text(
                         'Current stock',
-                        style: TextStyle(
-                          color: AppTheme.muted,
-                          fontSize: 12,
-                        ),
+                        style: TextStyle(color: AppTheme.muted, fontSize: 12),
                       ),
                       Text(
                         '${product['stock']} $baseUnit',
                         style: const TextStyle(
                           fontWeight: FontWeight.w800,
-                          fontFeatures: [
-                            FontFeature.tabularFigures(),
-                          ],
+                          fontFeatures: [FontFeature.tabularFigures()],
                         ),
                       ),
                     ],
@@ -322,22 +304,15 @@ class _QuantityDialogWidget extends HookWidget {
                     children: [
                       const Text(
                         'New stock',
-                        style: TextStyle(
-                          color: AppTheme.muted,
-                          fontSize: 12,
-                        ),
+                        style: TextStyle(color: AppTheme.muted, fontSize: 12),
                       ),
                       Text(
-                        newStock == null
-                            ? '—'
-                            : '$newStock $baseUnit',
+                        newStock == null ? '—' : '$newStock $baseUnit',
                         textAlign: TextAlign.end,
                         style: const TextStyle(
                           color: AppTheme.deepGreen,
                           fontWeight: FontWeight.w800,
-                          fontFeatures: [
-                            FontFeature.tabularFigures(),
-                          ],
+                          fontFeatures: [FontFeature.tabularFigures()],
                         ),
                       ),
                     ],
@@ -375,9 +350,7 @@ class _QuantityDialogWidget extends HookWidget {
               signed: !restock.value,
             ),
             decoration: InputDecoration(
-              labelText: restock.value
-                  ? 'Quantity to add'
-                  : 'Correction (+/-)',
+              labelText: restock.value ? 'Quantity to add' : 'Correction (+/-)',
               filled: true,
               fillColor: Colors.white,
               border: OutlineInputBorder(
@@ -387,10 +360,7 @@ class _QuantityDialogWidget extends HookWidget {
           ),
           if (units.isNotEmpty) ...[
             const Gap(12),
-            const Text(
-              'Unit',
-              style: TextStyle(fontWeight: FontWeight.w700),
-            ),
+            const Text('Unit', style: TextStyle(fontWeight: FontWeight.w700)),
             const Gap(6),
             Wrap(
               spacing: 8,
@@ -398,15 +368,11 @@ class _QuantityDialogWidget extends HookWidget {
                 ChoiceChip(
                   label: Text(baseUnit),
                   selected: unitId.value == null,
-                  onSelected: isSubmitting
-                      ? null
-                      : (_) => unitId.value = null,
+                  onSelected: isSubmitting ? null : (_) => unitId.value = null,
                 ),
                 for (final u in units)
                   ChoiceChip(
-                    label: Text(
-                      '${u['unit_name']} (${u['base_qty']})',
-                    ),
+                    label: Text('${u['unit_name']} (${u['base_qty']})'),
                     selected: unitId.value == u['id'],
                     onSelected: isSubmitting
                         ? null
@@ -425,14 +391,10 @@ class _QuantityDialogWidget extends HookWidget {
             spacing: 6,
             runSpacing: 4,
             children: [
-              for (final reason in restock.value
-                  ? const ['Restock', 'Supplier delivery']
-                  : const [
-                      'Damaged',
-                      'Expired',
-                      'Count fix',
-                      'Other',
-                    ])
+              for (final reason
+                  in restock.value
+                      ? const ['Restock', 'Supplier delivery']
+                      : const ['Damaged', 'Expired', 'Count fix', 'Other'])
                 ChoiceChip(
                   label: Text(reason),
                   selected: selectedReason.value == reason,
@@ -449,7 +411,8 @@ class _QuantityDialogWidget extends HookWidget {
                               noteController.text == 'Other') {
                             noteController.text = reason;
                           }
-                        }),
+                        },
+                ),
             ],
           ),
           const Gap(10),
@@ -457,9 +420,7 @@ class _QuantityDialogWidget extends HookWidget {
             controller: noteController,
             enabled: !isSubmitting,
             decoration: InputDecoration(
-              labelText: restock.value
-                  ? 'Note (optional)'
-                  : 'Reason or note',
+              labelText: restock.value ? 'Note (optional)' : 'Reason or note',
               filled: true,
               fillColor: Colors.white,
               border: OutlineInputBorder(
@@ -479,10 +440,6 @@ class _QuantityDialogWidget extends HookWidget {
         ],
       ),
       onSave: handleSave,
-    ).animate(key: ValueKey(shakeTrigger.value)).shakeX(
-      amount: shakeTrigger.value == 0 ? 0 : 6,
-      hz: 5,
-      duration: 300.ms,
     );
   }
 }
@@ -506,7 +463,6 @@ class _UnitsDialogWidget extends HookWidget {
     final units = useState<List<Map<String, Object?>>>(initialUnits);
     final nameController = useTextEditingController();
     final ratioController = useTextEditingController();
-    final shakeTrigger = useState<int>(0);
 
     Future<void> reload() async {
       final fresh = await sl<StoreService>().unitsFor(productId);
@@ -516,27 +472,16 @@ class _UnitsDialogWidget extends HookWidget {
     Future<void> handleAddUnit() async {
       final r = int.tryParse(ratioController.text.trim());
       if (r == null) {
-        shakeTrigger.value++;
-        AppToast.error('Enter a whole number.');
-        return;
+        throw const StoreException('Enter a whole number.');
       }
-      try {
-        await sl<StoreService>().saveUnit(
-          productId: productId,
-          name: nameController.text,
-          baseQty: r,
-        );
-        await reload();
-        if (context.mounted) {
-          nameController.clear();
-          ratioController.clear();
-        }
-      } catch (e) {
-        if (context.mounted) {
-          shakeTrigger.value++;
-          AppToast.error(e.toString().replaceFirst('Exception: ', ''));
-        }
-      }
+      await sl<StoreService>().saveUnit(
+        productId: productId,
+        name: nameController.text,
+        baseQty: r,
+      );
+      await reload();
+      nameController.clear();
+      ratioController.clear();
     }
 
     return FormDialogShell(
@@ -585,9 +530,7 @@ class _UnitsDialogWidget extends HookWidget {
                 dense: true,
                 title: Text(
                   '1 ${u['unit_name']} = ${u['base_qty']} $baseUnit',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                  ),
+                  style: const TextStyle(fontWeight: FontWeight.w700),
                 ),
                 trailing: IconButton(
                   tooltip: 'Remove unit',
@@ -600,7 +543,9 @@ class _UnitsDialogWidget extends HookWidget {
                             await reload();
                           } catch (e) {
                             if (context.mounted) {
-                              AppToast.error(e.toString().replaceFirst('Exception: ', ''));
+                              AppToast.error(
+                                e.toString().replaceFirst('Exception: ', ''),
+                              );
                             }
                           }
                         },
@@ -638,10 +583,6 @@ class _UnitsDialogWidget extends HookWidget {
         ],
       ),
       onSave: handleAddUnit,
-    ).animate(key: ValueKey(shakeTrigger.value)).shakeX(
-      amount: shakeTrigger.value == 0 ? 0 : 6,
-      hz: 5,
-      duration: 300.ms,
     );
   }
 }

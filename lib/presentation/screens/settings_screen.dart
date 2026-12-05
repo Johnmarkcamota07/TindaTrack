@@ -12,6 +12,7 @@ import '../../core/utils/money_utils.dart';
 import '../../data/store_service.dart';
 import '../../data/ai_interpreter.dart';
 import '../widgets/dialog_shell.dart';
+import 'update_dialog.dart';
 
 /// Settings page for TindaTrack.
 ///
@@ -599,6 +600,8 @@ class _SettingsPageState extends State<SettingsPage> {
                 trailing: const Icon(Icons.chevron_right),
                 onTap: _importDatabase,
               ),
+              const Divider(height: 1, indent: 72),
+              const CheckForUpdatesTile(),
             ],
           ),
         ),

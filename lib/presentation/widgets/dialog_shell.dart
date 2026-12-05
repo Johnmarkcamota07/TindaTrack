@@ -74,6 +74,15 @@ class FormDialogShell extends StatefulWidget {
   final Widget? leading;
   final String? subtitle;
 
+  /// Provides the value the dialog is popped with on a successful save.
+  /// Defaults to `true`. Callbacks must never pop the dialog themselves —
+  /// the shell owns the only pop after [onSave] completes.
+  final Object? Function()? popResult;
+
+  /// Set false for dialogs that stay open across repeated saves
+  /// (errors still toast and shake through the shell).
+  final bool closeOnSave;
+
   const FormDialogShell({
     super.key,
     required this.title,
@@ -83,6 +92,8 @@ class FormDialogShell extends StatefulWidget {
     this.cancelLabel = 'Cancel',
     this.leading,
     this.subtitle,
+    this.popResult,
+    this.closeOnSave = true,
   });
 
   @override
@@ -103,7 +114,11 @@ class _FormDialogShellState extends State<FormDialogShell> {
     setState(() => _isSubmitting = true);
     try {
       await widget.onSave();
-      if (mounted) Navigator.of(context).pop(true);
+      if (widget.closeOnSave && mounted) {
+        Navigator.of(context).pop(widget.popResult?.call() ?? true);
+      } else if (mounted) {
+        setState(() => _isSubmitting = false);
+      }
     } catch (e) {
       if (mounted) {
         setState(() {
@@ -232,46 +247,46 @@ Future<String?> showInputDialog(
   FormFieldValidator<String>? validator,
   Future<void> Function(String value)? onSave,
 }) async {
+  final controller = TextEditingController(text: initialValue ?? '');
   return showDialog<String>(
     context: context,
     builder: (dialogContext) => _InputDialogWidget(
       title: title,
-      initialValue: initialValue,
       label: label,
       hint: hint,
       saveLabel: saveLabel,
       cancelLabel: cancelLabel,
       validator: validator,
       onSave: onSave,
+      controller: controller,
     ),
-  );
+  ).whenComplete(controller.dispose);
 }
 
 /// Internal widget for InputDialog using HookWidget for controller lifecycle management.
 class _InputDialogWidget extends HookWidget {
   final String title;
-  final String? initialValue;
   final String? label;
   final String? hint;
   final String saveLabel;
   final String cancelLabel;
   final FormFieldValidator<String>? validator;
   final Future<void> Function(String value)? onSave;
+  final TextEditingController controller;
 
   const _InputDialogWidget({
     required this.title,
-    this.initialValue,
     this.label,
     this.hint,
     required this.saveLabel,
     required this.cancelLabel,
     this.validator,
     this.onSave,
+    required this.controller,
   });
 
   @override
   Widget build(BuildContext context) {
-    final controller = useTextEditingController(text: initialValue ?? '');
     final focusNode = useFocusNode();
 
     useEffect(() {
@@ -285,13 +300,13 @@ class _InputDialogWidget extends HookWidget {
       if (onSave != null) {
         await onSave!(controller.text);
       }
-      if (context.mounted) Navigator.of(context).pop(controller.text);
     }
 
     return FormDialogShell(
       title: title,
       saveLabel: saveLabel,
       cancelLabel: cancelLabel,
+      popResult: () => controller.text,
       builder: (context, isSubmitting) => Column(
         mainAxisSize: MainAxisSize.min,
         children: [

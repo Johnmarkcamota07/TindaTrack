@@ -81,6 +81,8 @@ class _TindaTrackAppState extends State<TindaTrackApp> {
       await Future<void>.delayed(minimumLoadingTime - elapsed);
     }
     if (mounted) {
+      // Ensure all async singletons are ready before accessing them.
+      await sl.allReady();
       try {
         _syncCoordinator = sl<SyncCoordinator>();
         _syncCoordinator!.start();
